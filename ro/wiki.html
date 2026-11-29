@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ro" data-root="../" data-page="wiki.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki obsidian-Agent – instalare, funcții și module</title>
+<meta name="description" content="Ghid pentru obsidian-Agent: instalare pe Windows și macOS, configurare, structura vault-ului, funcțiile nucleului și modulele Tehnician TIC, SDM/Vânzări, Team Lead și Manager de proiect.">
+<meta property="og:title" content="Wiki obsidian-Agent – instalare, funcții și module">
+<meta property="og:description" content="Ghid pentru obsidian-Agent: instalare pe Windows și macOS, configurare, structura vault-ului, funcțiile nucleului și modulele Tehnician TIC, SDM/Vânzări, Team Lead și Manager de proiect.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/img/heute-en.webp">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="alternate" hreflang="de" href="../wiki.html">
+<link rel="alternate" hreflang="en" href="../en/wiki.html">
+<link rel="alternate" hreflang="fr" href="../fr/wiki.html">
+<link rel="alternate" hreflang="it" href="../it/wiki.html">
+<link rel="alternate" hreflang="es" href="../es/wiki.html">
+<link rel="alternate" hreflang="ro" href="../ro/wiki.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/img/icon.png" alt="" width="30" height="30">obsidian-Agent</a>
+    <button class="burger" type="button" aria-label="Meniu" aria-expanded="false">☰</button>
+    <nav class="menu" aria-label="Meniu">
+      <a href="index.html#funktionen">Funcții</a>
+      <a href="index.html#module">Module</a>
+      <a href="wiki.html" class="on">Wiki</a>
+      <a href="index.html#download">Descărcare</a>
+      <label class="lang"><span class="visually-hidden" hidden>Limbă</span>
+        <select id="sprache" aria-label="Limbă">
+          <option value="de" >Deutsch</option><option value="en" >English</option><option value="fr" >Français</option><option value="it" >Italiano</option><option value="es" >Español</option><option value="ro" selected>Română</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main>
+
+
+<div class="wrap doc">
+  <aside class="toc">
+    <b>Cuprins</b>
+    <ol>
+      <li><a href="#ueberblick">Prezentare generală</a></li><li><a href="#voraussetzungen">Cerințe</a></li><li><a href="#installation">Instalare</a><ol><li><a href="#installation-windows">Windows</a></li><li><a href="#installation-mac">macOS</a></li></ol></li><li><a href="#einrichtung">Configurarea la prima pornire</a></li><li><a href="#vault">Structura vault-ului</a></li><li><a href="#kern">Funcțiile nucleului</a><ol><li><a href="#heute">Astăzi</a></li><li><a href="#tasks">Sarcini</a></li><li><a href="#projekte">Proiecte</a></li><li><a href="#kunden">Clienți</a></li><li><a href="#jourfixe">Ședințe periodice (jour fixe)</a></li><li><a href="#team">Echipă</a></li><li><a href="#suche">Căutare</a></li><li><a href="#editor">Deschiderea și editarea notițelor</a></li><li><a href="#sync">Sincronizare</a></li></ol></li><li><a href="#modul-ict">Modulul Tehnician TIC</a><ol><li><a href="#ict-wiki">Wiki</a></li><li><a href="#ict-lifecycle">Ciclul de viață</a></li><li><a href="#ict-devops">DevOps</a></li><li><a href="#ict-ideen">Cutia de idei</a></li><li><a href="#ict-doku">Documentație</a></li></ol></li><li><a href="#modul-sdm">Modulul SDM / Vânzări</a><ol><li><a href="#sdm-kundenakte">Dosarul clientului</a></li><li><a href="#sdm-lifecycle">Ciclul de viață</a></li><li><a href="#sdm-pipeline">Pipeline</a></li><li><a href="#sdm-meetings">Întâlniri</a></li><li><a href="#sdm-aufgaben">Sarcini</a></li></ol></li><li><a href="#modul-teamlead">Modulul Team Lead</a><ol><li><a href="#tl-cockpit">Cockpitul echipei</a></li><li><a href="#tl-protokolle">Procese-verbale</a></li></ol></li><li><a href="#modul-pm">Modulul Manager de proiect</a><ol><li><a href="#pm-cockpit">Cockpit PM</a></li><li><a href="#pm-methode">Atribuirea metodei</a></li><li><a href="#pm-hermes">HERMES</a></li><li><a href="#pm-safe">SAFe</a></li><li><a href="#pm-risiken">Riscuri și decizii</a></li><li><a href="#pm-dokumente">Documente de proiect</a></li></ol></li><li><a href="#einstellungen">Setări</a></li><li><a href="#plugins">Pluginuri Obsidian</a></li><li><a href="#daten">Date și confidențialitate</a></li><li><a href="#update">Actualizare și dezinstalare</a><ol><li><a href="#aktualisieren">Actualizare</a></li><li><a href="#deinstallieren">Dezinstalare</a></li></ol></li><li><a href="#umstieg">Trecerea de la versiunea 2</a></li><li><a href="#probleme">Rezolvarea problemelor</a><ol><li><a href="#p-browser">Browserul nu se deschide</a></li><li><a href="#p-vault">«Folderul vault-ului nu a fost găsit»</a></li><li><a href="#p-obsidian">Linkurile nu se deschid în Obsidian</a></li><li><a href="#p-fehlt">O notiță lipsește din agent</a></li><li><a href="#p-mac">macOS spune «nu a fost deschis» sau «deteriorat»</a></li></ol></li>
+    </ol>
+  </aside>
+  <article class="article">
+    <h1>Wiki obsidian-Agent</h1>
+    <p class="lead">Tot ce trebuie să știi despre instalarea, configurarea și funcțiile obsidian-Agent. Ghidul se referă la versiunea 3.</p>
+    
+    <h2 id="ueberblick">Prezentare generală</h2>
+    
+<p>obsidian-Agent este un program care rulează alături de Obsidian pe calculatorul tău. Citește fișierele Markdown din vault, recunoaște sarcini, proiecte, clienți, ședințe și alte tipuri de notițe și le afișează într-o interfață web la <code>http://127.0.0.1:5055</code>. Ce creezi acolo se salvează ca notițe Markdown obișnuite în vault.</p>
+<p>Programul are un <b>nucleu</b>, mereu activ, și patru <b>module de rol</b> pe care le combini liber:</p>
+<table>
+<tr><th>Parte</th><th>Conținut</th></tr>
+<tr><td><b>Nucleu</b></td><td>Astăzi, Sarcini, Proiecte, Clienți, Ședințe periodice (jour fixe), Echipă, Căutare, editor integrat, sincronizare zilnică la 04:00 și prezentarea zilnică <code>Azi.md</code></td></tr>
+<tr><td><b>Tehnician TIC</b></td><td>Wiki, ciclu de viață cu avertizări de expirare, DevOps, cutie de idei, documentație TIC, șablon de proiect cu structură SLA</td></tr>
+<tr><td><b>SDM / Vânzări</b></td><td>Dosar de client, ciclul de viață al activelor IT, pipeline, întâlniri cu clienții, escaladări, sarcini cu bifă</td></tr>
+<tr><td><b>Team Lead</b></td><td>Cockpitul echipei cu încărcarea pe persoană, procese-verbale pentru ședințe, decizii și schimbări</td></tr>
+<tr><td><b>Manager de proiect</b></td><td>Cockpit PM, HERMES 2022, SAFe, riscuri după ROAM, registrul deciziilor, documente de proiect</td></tr>
+</table>
+<p>Interfața este disponibilă în germană, engleză, franceză, italiană, spaniolă și română.</p>
+
+    
+    <h2 id="voraussetzungen">Cerințe</h2>
+    
+<ul>
+<li><b>Windows</b> 10 sau 11, 64 de biți. Instalarea necesită drepturi de administrator.</li>
+<li><b>macOS</b> 11 sau mai nou, pe Apple Silicon (M1 până la M4) sau Intel.</li>
+<li>Un browser actual (Edge, Chrome, Firefox sau Safari).</li>
+<li>Un folder cu notițele tale. Ideal este deschis ca vault în Obsidian, dar nu este obligatoriu.</li>
+</ul>
+<p>Nu trebuie să instalezi Python: este inclus în programul de instalare.</p>
+
+    
+    <h2 id="installation">Instalare</h2>
+    
+<h3 id="installation-windows">Windows</h3>
+<ol>
+<li>Descarcă <code>obsidian-Agent-Setup-&lt;versiune&gt;.exe</code> din <a href="index.html#download">secțiunea Descărcare</a> și pornește-l.</li>
+<li>Windows cere drepturi de administrator, pentru că programul se instalează în <code>C:\Program Files\obsidian-Agent</code>.</li>
+<li>Dacă apare «Windows v-a protejat PC-ul», apasă pe <b>Mai multe informații</b> și apoi pe <b>Rulează oricum</b>. Mesajul apare pentru că programul de instalare nu este încă semnat.</li>
+<li>Bifează modulele de rol. La opțiuni alegi scurtăturile din meniul Start și de pe desktop, precum și pornirea la autentificare.</li>
+<li>Alege folderul vault-ului sau activează «Stabilește mai târziu în setări».</li>
+<li>La final agentul se deschide în browser. Acolo confirmi configurarea.</li>
+</ol>
+<p>Dacă o versiune este deja instalată, ea este actualizată. Setările și baza de date se păstrează. Programul de instalare detectează și o instalare veche a versiunii 2 și se oferă să o elimine.</p>
+
+<h3 id="installation-mac">macOS</h3>
+<p>Există două fișiere DMG. Ca să afli de care ai nevoie, deschide meniul Apple și alege <b>Despre acest Mac</b>:</p>
+<ul>
+<li>Dacă scrie <b>Cip Apple M1, M2, M3 sau M4</b>: <code>obsidian-Agent-&lt;versiune&gt;-AppleSilicon.dmg</code></li>
+<li>Dacă scrie <b>Procesor Intel</b>: <code>obsidian-Agent-&lt;versiune&gt;-Intel.dmg</code></li>
+</ul>
+<ol>
+<li>Deschide DMG-ul și trage <code>obsidian-Agent</code> peste folderul <b>Applications</b>.</li>
+<li>Fă dublu clic pe <code>obsidian-Agent</code> în <b>Aplicații</b>. macOS anunță că «obsidian-Agent» nu a fost deschis, pentru că aplicația nu este notarizată de Apple. Apasă pe <b>Gata</b>.</li>
+<li>Deschide <b>Configurări sistem → Confidențialitate și securitate</b>, derulează până jos și apasă pe <b>Deschide oricum</b> lângă «obsidian-Agent a fost blocat». Confirmă cu parola sau cu Touch ID.</li>
+<li>Pornește din nou aplicația și alege <b>Deschide oricum</b> în fereastra următoare. Este nevoie de asta doar prima dată.</li>
+<li>Configurarea se deschide în browser.</li>
+</ol>
+<p>În locul pașilor 2–4 poți rula și această comandă în Terminal:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/obsidian-Agent.app</code></pre>
+<p>De acum aplicația pornește automat în fundal la fiecare autentificare. Aceleași instrucțiuni se găsesc în DMG, în fișierul <code>Zuerst lesen.txt</code>.</p>
+<div class="tip"><p>Dacă vault-ul tău se află în Documente, pe Birou sau în iCloud Drive, macOS poate bloca accesul în fundal. Permite-l din <b>Configurări sistem → Confidențialitate și securitate → Acces complet la disc</b>.</p></div>
+
+    
+    <h2 id="einrichtung">Configurarea la prima pornire</h2>
+    
+<p>La prima pornire agentul afișează pagina de configurare. Alegi:</p>
+<ul>
+<li><b>limba</b> interfeței și a notițelor noi;</li>
+<li><b>folderul vault-ului</b>, adică folderul vault-ului tău Obsidian (conține folderul <code>.obsidian</code>);</li>
+<li><b>modulele de rol</b>. Pe Windows sunt preselectate modulele bifate în programul de instalare.</li>
+</ul>
+<p>Fără module ai Astăzi, Sarcini, Proiecte, Clienți, Ședințe periodice, Echipă și Căutare. <b>Finalizează configurarea</b> creează folderele și șabloanele necesare și citește vault-ul pentru prima dată.</p>
+<figure><div class="shot"><img src="../assets/img/setup-en.webp" loading="lazy" width="1600" height="983" alt="Configurare cu limbă, folderul vault-ului și module de rol"></div><figcaption>Configurare cu limbă, folderul vault-ului și module de rol</figcaption></figure>
+
+    
+    <h2 id="vault">Structura vault-ului</h2>
+    
+<p>Toate modulele lucrează în același vault. Se creează doar folderele modulelor alese:</p>
+<pre><code>&lt;Vault&gt;/
+  00_Agenda/           Azi.md și arhiva prezentărilor zilnice
+  01_Proiecte/         toate proiectele (structura după șablonul de proiect)
+  02_Sarcini/          sarcini fără proiect
+  03_Echipa/           o notiță pentru fiecare persoană
+  04_Sedinte/          serii de ședințe cu întâlniri și puncte deschise
+  05_Procese-verbale/  procese-verbale, decizii, schimbări
+  06_Clienti/          clienți, cu Contacte/ pentru persoanele de contact
+  10_TIC/              doar cu modulul Tehnician TIC
+  20_Vanzari/          doar cu modulul SDM / Vânzări
+  40_PM/               doar cu modulul Manager de proiect
+  99_Sabloane/         șabloane, editabile în Obsidian</code></pre>
+<p>Numele folderelor se creează în limba aleasă la prima configurare și nu mai sunt redenumite după aceea. Poți introduce nume proprii de foldere în <b>Setări</b>.</p>
+<p>Agentul recunoaște notițele după câmpul <code>typ</code> din frontmatter, de exemplu <code>typ: task</code>, <code>typ: projekt</code> sau <code>typ: kunde</code>. De aceea poți crea sau muta notițe și în Obsidian. Ele apar în agent după următoarea sincronizare.</p>
+
+    
+    <h2 id="kern">Funcțiile nucleului</h2>
+    
+<h3 id="heute">Astăzi</h3>
+<p>Pagina de start arată sarcinile scadente azi, tot ce a întârziat și ce urmează în zilele următoare. În plus, numărul de proiecte, punctele deschise și semnalele modulelor active, cum ar fi active care expiră sau jaloane întârziate. Bifezi sarcinile direct sau le amâni cu <b>+1 zi</b>.</p>
+<p>La fiecare sincronizare agentul scrie aceeași prezentare în <code>00_Agenda/Azi.md</code>. Astfel o vezi și în Obsidian, iar pe telefon dacă vault-ul este sincronizat.</p>
+<figure><div class="shot"><img src="../assets/img/heute-en.webp" loading="lazy" width="1600" height="983" alt="Prezentarea Astăzi"></div><figcaption>Prezentarea Astăzi</figcaption></figure>
+
+<h3 id="tasks">Sarcini</h3>
+<p>O sarcină este un fișier <code>Task_*.md</code> sau o notiță cu <code>typ: task</code>, oriunde în vault. Câmpurile din antet sunt:</p>
+<table>
+<tr><th>Câmp</th><th>Semnificație</th></tr>
+<tr><td><code>start</code>, <code>ende</code></td><td>perioada; sfârșitul este termenul</td></tr>
+<tr><td><code>status</code></td><td><code>offen</code> (deschisă), <code>in_arbeit</code> (în lucru), <code>wartend</code> (în așteptare) sau <code>erledigt</code> (finalizată)</td></tr>
+<tr><td><code>prioritaet</code></td><td><code>hoch</code>, <code>mittel</code> sau <code>niedrig</code> (ridicată, medie, scăzută)</td></tr>
+<tr><td><code>projekt</code></td><td>numele proiectului</td></tr>
+<tr><td><code>verantwortlich</code></td><td>responsabil: nume sau inițiale, mai multe separate prin virgulă</td></tr>
+</table>
+<p>Numele și valorile câmpurilor sunt aceleași în toate limbile. O listă de verificare în sarcină alimentează bara de progres. Fără proiect, sarcinile ajung în <code>02_Sarcini/</code>; cu proiect, în folderul proiectului.</p>
+
+<h3 id="projekte">Proiecte</h3>
+<p>Un proiect nou se creează cu nume, client, responsabil, termen și un <b>șablon de proiect</b>. Șablonul stabilește structura de foldere. Poți alege șablonul standard și, în funcție de modulele active, structura TIC cu SLA, precum și HERMES clasic, HERMES agil, SAFe și HERMES agil + SAFe. Prezentarea proiectului arată progresul, sarcinile deschise și termenul.</p>
+<p><b>Completează</b> adaugă proiectelor existente folderele lipsă. Fișierele existente nu sunt modificate.</p>
+
+<h3 id="kunden">Clienți</h3>
+<p>Clienții sunt disponibili pentru toate modulele. La creare adaugi câte persoane de contact vrei, cu e-mail și telefon. Fiecare devine o notiță de contact separată; prima este contactul principal. Poți salva și linkuri către <b>sistemul de tichete</b>, <b>SharePoint intern</b> și <b>SharePoint extern</b>.</p>
+<p>În <b>Setări → Clienți</b> alegi schema nivelurilor SLA: Bronz, Argint, Aur, Platină, nivelurile de client A–D sau niveluri proprii. Clientul NON-SLA și clientul Trust sunt mereu disponibile în plus. Tot acolo introduci linkuri implicite, valabile pentru toți clienții fără link propriu.</p>
+<figure><div class="shot"><img src="../assets/img/kunden-en.webp" loading="lazy" width="1600" height="983" alt="Prezentarea clienților cu nivel SLA, stare și indicatori"></div><figcaption>Prezentarea clienților cu nivel SLA, stare și indicatori</figcaption></figure>
+
+<h3 id="jourfixe">Ședințe periodice (jour fixe)</h3>
+<p>O serie reprezintă o ședință recurentă cu o anumită frecvență, de exemplu săptămânală. Punctele deschise sunt sarcini obișnuite cu câmpul <code>jourfixe</code>, deci apar și în Astăzi, Sarcini și Echipă. O notiță nouă de ședință conține automat toate punctele deschise ale seriei și se salvează în <code>04_Sedinte/&lt;serie&gt;/</code>.</p>
+
+<h3 id="team">Echipă</h3>
+<p>Fiecare persoană are o notiță cu nume, inițiale și rol. O sarcină aparține unei persoane dacă numele sau inițialele ei apar în câmpul <code>verantwortlich</code>. Pagina Echipă arată sarcinile deschise și întârziate ale fiecărei persoane.</p>
+
+<h3 id="suche">Căutare</h3>
+<p>Căutarea găsește termenii în titlul și textul tuturor notițelor și afișează rezultatele cu tip și cale.</p>
+
+<h3 id="editor">Deschiderea și editarea notițelor</h3>
+<p>Un clic pe o intrare deschide notița în Obsidian, dacă folderul este înregistrat acolo ca vault. Altfel se deschide editorul integrat în browser. Dacă între timp fișierul a fost modificat în Obsidian, editorul nu salvează și îți cere să reîncarci. Astfel nu se pierde nimic.</p>
+
+<h3 id="sync">Sincronizare</h3>
+<p>Agentul recitește vault-ul în fiecare zi la 04:00. Rulările ratate sunt recuperate de îndată ce calculatorul pornește din nou. <b>Actualizează acum</b> din bara laterală pornește imediat sincronizarea. Indexul este salvat într-o bază de date SQLite (<code>planer.db</code>) în profilul tău de utilizator.</p>
+
+    
+    <h2 id="modul-ict">Modulul Tehnician TIC</h2>
+    
+<p>Acest modul își salvează notițele în <code>10_TIC/</code>.</p>
+<h3 id="ict-wiki">Wiki</h3>
+<p>Articole wiki cu categorii și etichete. Fiecare categorie este un folder în <code>10_TIC/Wiki/</code>; o bară oblică creează o subcategorie, de exemplu <code>Rețea/Firewall</code>. Folderele create în Obsidian apar automat. Agentul actualizează singur cuprinsul <code>_Index.md</code>.</p>
+<h3 id="ict-lifecycle">Ciclul de viață</h3>
+<p>O intrare pentru fiecare dispozitiv, software, licență, certificat, contract sau serviciu, cu producător, produs, versiune, locație, client, criticitate și datele de punere în funcțiune, sfârșit al suportului, sfârșit al vieții, sfârșit de contract, termen de reziliere și suport extins (ESU). Un semafor arată ce a expirat (roșu), ce se află în perioada de avertizare (portocaliu) sau în dublul acesteia (galben). Perioada de avertizare este implicit de 90 de zile și se poate modifica. Intrările sunt compatibile cu modulul SDM / Vânzări.</p>
+<figure><div class="shot"><img src="../assets/img/lifecycle-en.webp" loading="lazy" width="1600" height="983" alt="Ciclul de viață cu semafor"></div><figcaption>Ciclul de viață cu semafor</figcaption></figure>
+<h3 id="ict-devops">DevOps</h3>
+<p>Intrări pentru pipeline-uri, implementări, medii, scripturi, repository-uri, monitorizare și infrastructură, fiecare cu mediu (Dev, Test, Staging, Prod) și stare. Șablonul conține secțiuni pentru comenzi, variabile, dependențe și istoric.</p>
+<h3 id="ict-ideen">Cutia de idei</h3>
+<p>Idei cu autor, beneficiu și efort, afișate ca panou cu coloanele nouă, în analiză, acceptată, implementată și respinsă. Dintr-un clic transformi o idee în sarcină.</p>
+<h3 id="ict-doku">Documentație</h3>
+<p>Notițe structurate din șabloane: runbook, incident, contact, raport și listă de verificare. Dacă notița ține de un proiect, ajunge în folderul potrivit din structura de proiect TIC (contracte și SLA, contacte și escaladare, documentație tehnică, operare și întreținere, raportare și KPI). Pentru un șablon propriu, pune un fișier Markdown în folderul de șabloane. Substituenții <code>{{title}}</code>, <code>{{date}}</code> și <code>{{projekt}}</code> sunt înlocuiți.</p>
+
+    
+    <h2 id="modul-sdm">Modulul SDM / Vânzări</h2>
+    
+<p>Acest modul își salvează notițele în <code>20_Vanzari/</code> și folosește clienții din nucleu.</p>
+<h3 id="sdm-kundenakte">Dosarul clientului</h3>
+<p>Pagina clientului reunește activele, oportunitățile, întâlnirile, escaladările și sarcinile clientului. Escaladările se înregistrează cu o prioritate, de exemplu P1.</p>
+<h3 id="sdm-lifecycle">Ciclul de viață</h3>
+<p>Activele IT ale clienților cu datele producătorului (sfârșitul suportului, sfârșitul vieții) și datele contractuale. Din acestea agentul deduce faza strategie, ofertă sau implementare și arată unde urmează o înlocuire. Dintr-un clic un activ devine o oportunitate.</p>
+<h3 id="sdm-pipeline">Pipeline</h3>
+<p>Oportunități cu volum, probabilitate și dată estimată de încheiere, în coloanele calificare, ofertă, negociere, câștigată și pierdută. Sus apar totalul deschis și totalul ponderat. Moneda o stabilești tu.</p>
+<figure><div class="shot"><img src="../assets/img/pipeline-en.webp" loading="lazy" width="1600" height="983" alt="Pipeline cu faze"></div><figcaption>Pipeline cu faze</figcaption></figure>
+<h3 id="sdm-meetings">Întâlniri</h3>
+<p>Întâlniri cu clienții, cum ar fi o analiză trimestrială (QBR) sau un workshop. Procesul-verbal conține automat temele de ciclu de viață din următoarele 12 luni și sarcinile deschise ale clientului.</p>
+<h3 id="sdm-aufgaben">Sarcini</h3>
+<p>Sarcini cu bifă în formatul pluginului Obsidian Tasks, de exemplu <code>- [ ] Trimite oferta 📅 2026-12-04</code>. Bifarea în agent scrie <code>[x]</code> și data finalizării în notiță.</p>
+
+    
+    <h2 id="modul-teamlead">Modulul Team Lead</h2>
+    
+<h3 id="tl-cockpit">Cockpitul echipei</h3>
+<p>Cockpitul arată sarcinile deschise și întârziate ale fiecărei persoane, ordonate după urgență, alături de ultimele decizii și schimbări. Persoanele cu sarcini întârziate apar și în Astăzi.</p>
+<figure><div class="shot"><img src="../assets/img/teamcockpit-en.webp" loading="lazy" width="1600" height="983" alt="Cockpitul echipei"></div><figcaption>Cockpitul echipei</figcaption></figure>
+<h3 id="tl-protokolle">Procese-verbale</h3>
+<p>Procese-verbale de ședință, decizii și cereri de schimbare din șabloane. Dacă alegi un proiect, notița ajunge în folderul proiectului, altfel în <code>05_Procese-verbale/</code>. Creează acțiunile și ca sarcini, ca să apară în Astăzi și la Echipă. Șabloanele se află în <code>99_Sabloane/</code> și pot fi adaptate în Obsidian.</p>
+
+    
+    <h2 id="modul-pm">Modulul Manager de proiect</h2>
+    
+<p>Notițele unui proiect se salvează în folderul proiectului, cele comune mai multor proiecte în <code>40_PM/</code>.</p>
+<h3 id="pm-cockpit">Cockpit PM</h3>
+<p>Toate proiectele cu metodă, fază, următorul jalon, riscuri și decizii. Semaforul devine roșu la un jalon întârziat sau un risc ridicat și portocaliu la riscuri deschise sau blocaje.</p>
+<h3 id="pm-methode">Atribuirea metodei</h3>
+<p>Proiectele noi primesc metoda prin șablonul de proiect: HERMES clasic, HERMES agil, SAFe sau HERMES agil + SAFe. Proiectelor existente le atribui o metodă ulterior, la <b>Metodă</b>. Se adaugă doar jaloanele lipsă, nimic nu este suprascris.</p>
+<h3 id="pm-hermes">HERMES</h3>
+<p>HERMES clasic are fazele inițializare, concept, realizare, introducere și încheiere; HERMES agil are fazele inițializare, implementare cu release-uri și încheiere. Fiecare fază are jaloane cu puncte de verificare conform HERMES 2022. Introduci datele planificate și reale și aprobi jaloanele. Faza curentă rezultă din primul jalon principal deschis. Poți adăuga jaloane proprii, de exemplu aprobări de release sau punerea în exploatare.</p>
+<figure><div class="shot"><img src="../assets/img/hermes-en.webp" loading="lazy" width="1600" height="983" alt="Fazele HERMES cu jaloane"></div><figcaption>Fazele HERMES cu jaloane</figcaption></figure>
+<h3 id="pm-safe">SAFe</h3>
+<p>Un Planning Interval (PI) primește un plan de iterații, un ART Planning Board ca canvas Obsidian și un folder pentru PI Objectives. Obiectivele înregistrează echipa și valoarea de business planificată. După evaluare, agentul calculează predictibilitatea (interval-țintă 80–100 %). La sfârșitul PI creezi Inspect &amp; Adapt dintr-un clic, precum și retrospective și ART Sync.</p>
+<h3 id="pm-risiken">Riscuri și decizii</h3>
+<p>Riscurile au probabilitate, impact și o stare ROAM (Resolved, Owned, Accepted, Mitigated). Poți crea direct o sarcină pentru o măsură; riscul trece atunci în Owned. Registrul deciziilor adună notițele de decizie, deciziile din procesele-verbale și rândurile marcate.</p>
+<div class="tip"><p>Scrie în orice notiță un rând cu <code>#entscheid</code> (decizie), <code>#risiko</code> (risc) sau <code>#blocker</code>, de exemplu <code>- #risiko Furnizorul anunță o întârziere</code>. După următoarea sincronizare apare în cockpit, în registrul deciziilor sau la riscuri.</p></div>
+<h3 id="pm-dokumente">Documente de proiect</h3>
+<p>Planul de management al proiectului, raportul de stare, cererea de schimbare și alte documente din șabloane. Sunt precompletate cu faza curentă, jaloanele, riscurile deschise și deciziile din ultimele 30 de zile.</p>
+
+    
+    <h2 id="einstellungen">Setări</h2>
+    
+<ul>
+<li><b>Limbă</b>: se aplică interfeței și notițelor noi. Folderele și notițele existente nu sunt redenumite.</li>
+<li><b>Folderul vault-ului</b> și nume proprii de foldere.</li>
+<li><b>Module de rol</b>: le activezi sau le dezactivezi. Dezactivarea unui modul doar îl ascunde, notițele rămân.</li>
+<li><b>Clienți</b>: schema SLA și linkurile implicite.</li>
+<li><b>Sincronizare</b>: ora rulării zilnice și jurnalul ultimelor rulări.</li>
+</ul>
+
+    
+    <h2 id="plugins">Pluginuri Obsidian</h2>
+    
+<p>Pluginurile nu sunt obligatorii. Agentul funcționează și fără ele.</p>
+<ul>
+<li><b>Dataview</b> (opțional) afișează tabelele din prezentările de proiect direct în Obsidian.</li>
+<li><b>Tasks</b> (opțional) se potrivește cu sarcinile cu bifă din modulul SDM / Vânzări.</li>
+</ul>
+
+    
+    <h2 id="daten">Date și confidențialitate</h2>
+    
+<p>Agentul rulează doar local, la <code>127.0.0.1</code>, și nu poate fi accesat de pe alte dispozitive din rețea. Nu are nevoie de cont și nu trimite date pe internet.</p>
+<table>
+<tr><th>Sistem</th><th>Setări și index</th></tr>
+<tr><td>Windows</td><td><code>%LOCALAPPDATA%\obsidian-Agent</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/obsidian-Agent</code></td></tr>
+</table>
+<p>Acolo se află <code>config.json</code> (setări) și <code>planer.db</code> (index). Notițele tale rămân în vault. Indexul poate fi reconstruit oricând din vault.</p>
+
+    
+    <h2 id="update">Actualizare și dezinstalare</h2>
+    
+<h3 id="aktualisieren">Actualizare</h3>
+<p>Descarcă noua versiune și instaleaz-o peste cea existentă. Pe Windows, setările și baza de date se păstrează. Pe macOS înlocuiești aplicația din folderul Aplicații.</p>
+<h3 id="deinstallieren">Dezinstalare</h3>
+<ul>
+<li><b>Windows</b>: din <b>Setări → Aplicații</b>. Vault-ul rămâne neatins.</li>
+<li><b>macOS</b>: șterge aplicația din Aplicații și elimină <code>~/Library/LaunchAgents/ch.lugi-geek.obsidian-agent.plist</code>.</li>
+</ul>
+
+    
+    <h2 id="umstieg">Trecerea de la versiunea 2</h2>
+    
+<p>Până la versiunea 2 existau cinci agenți separați (bază, tehnician TIC, SDM vânzări, team lead, manager de proiect) care nu puteau rula împreună în același vault. Versiunea 3 este un singur program.</p>
+<ul>
+<li>Programul de instalare pentru Windows detectează o instalare veche și se oferă să o elimine.</li>
+<li>La configurare alegi vault-ul actual. Sarcinile, proiectele, jour fixe și notițele de echipă existente sunt recunoscute în continuare după câmpul <code>typ</code>.</li>
+<li>Poți introduce numele vechi ale folderelor în setări și le poți folosi în continuare.</li>
+<li>Clienții din versiunea 2 sau 3.0 din folderul <code>20_Sales/Kunden</code> sunt recunoscuți în continuare. Dacă acolo există deja clienți, agentul îi creează și pe cei noi tot acolo.</li>
+</ul>
+
+    
+    <h2 id="probleme">Rezolvarea problemelor</h2>
+    
+<h3 id="p-browser">Browserul nu se deschide</h3>
+<p>Deschide manual <code>http://127.0.0.1:5055</code>. Pe Windows pornești agentul din scurtătura din meniul Start, pe macOS din aplicația din Aplicații.</p>
+<h3 id="p-vault">«Folderul vault-ului nu a fost găsit»</h3>
+<p>Folderul setat nu mai există sau nu poate fi accesat, de exemplu pentru că lipsește o unitate de rețea. Introdu calea corectă în setări.</p>
+<h3 id="p-obsidian">Linkurile nu se deschid în Obsidian</h3>
+<p>Folderul nu a fost încă deschis ca vault în Obsidian. În Obsidian alege <b>Deschide folderul ca vault</b> și selectează folderul. Până atunci, linkurile deschid editorul integrat.</p>
+<h3 id="p-fehlt">O notiță lipsește din agent</h3>
+<p>Verifică dacă câmpul <code>typ</code> din frontmatter este corect și apasă pe <b>Actualizează acum</b>.</p>
+<h3 id="p-mac">macOS spune «nu a fost deschis» sau «deteriorat»</h3>
+<p>Aplicația nu este notarizată de Apple. Urmează pașii de la <a href="#installation-mac">Instalare pe macOS</a> sau rulează comanda <code>xattr</code> în Terminal.</p>
+
+    
+  </article>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p>obsidian-Agent este un proiect independent al Lugi-Geek și rulează în întregime pe propriul tău calculator.<br>Obsidian este o marcă a Dynalist Inc. Acest proiect nu are legătură cu Obsidian.</p>
+    <nav>
+      <a href="wiki.html">Wiki</a>
+      <a href="index.html#download">Descărcare</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent">GitHub</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent/blob/main/LICENSE">Licență (MIT)</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

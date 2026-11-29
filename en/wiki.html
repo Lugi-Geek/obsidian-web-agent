@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="wiki.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>obsidian-Agent Wiki – installation, features and modules</title>
+<meta name="description" content="Guide to obsidian-Agent: installation on Windows and macOS, setup, vault structure, core features and the modules ICT technician, SDM/Sales, Team Lead and Project Manager.">
+<meta property="og:title" content="obsidian-Agent Wiki – installation, features and modules">
+<meta property="og:description" content="Guide to obsidian-Agent: installation on Windows and macOS, setup, vault structure, core features and the modules ICT technician, SDM/Sales, Team Lead and Project Manager.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/img/heute-en.webp">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="alternate" hreflang="de" href="../wiki.html">
+<link rel="alternate" hreflang="en" href="../en/wiki.html">
+<link rel="alternate" hreflang="fr" href="../fr/wiki.html">
+<link rel="alternate" hreflang="it" href="../it/wiki.html">
+<link rel="alternate" hreflang="es" href="../es/wiki.html">
+<link rel="alternate" hreflang="ro" href="../ro/wiki.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/img/icon.png" alt="" width="30" height="30">obsidian-Agent</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="menu" aria-label="Menu">
+      <a href="index.html#funktionen">Features</a>
+      <a href="index.html#module">Modules</a>
+      <a href="wiki.html" class="on">Wiki</a>
+      <a href="index.html#download">Download</a>
+      <label class="lang"><span class="visually-hidden" hidden>Language</span>
+        <select id="sprache" aria-label="Language">
+          <option value="de" >Deutsch</option><option value="en" selected>English</option><option value="fr" >Français</option><option value="it" >Italiano</option><option value="es" >Español</option><option value="ro" >Română</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main>
+
+
+<div class="wrap doc">
+  <aside class="toc">
+    <b>Contents</b>
+    <ol>
+      <li><a href="#ueberblick">Overview</a></li><li><a href="#voraussetzungen">Requirements</a></li><li><a href="#installation">Installation</a><ol><li><a href="#installation-windows">Windows</a></li><li><a href="#installation-mac">macOS</a></li></ol></li><li><a href="#einrichtung">Setup on first launch</a></li><li><a href="#vault">Vault structure</a></li><li><a href="#kern">Core features</a><ol><li><a href="#heute">Today</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#projekte">Projects</a></li><li><a href="#kunden">Customers</a></li><li><a href="#jourfixe">Recurring meetings (Jour Fixe)</a></li><li><a href="#team">Team</a></li><li><a href="#suche">Search</a></li><li><a href="#editor">Opening and editing notes</a></li><li><a href="#sync">Sync</a></li></ol></li><li><a href="#modul-ict">ICT technician module</a><ol><li><a href="#ict-wiki">Wiki</a></li><li><a href="#ict-lifecycle">Lifecycle</a></li><li><a href="#ict-devops">DevOps</a></li><li><a href="#ict-ideen">Idea box</a></li><li><a href="#ict-doku">Documentation</a></li></ol></li><li><a href="#modul-sdm">SDM / Sales module</a><ol><li><a href="#sdm-kundenakte">Customer file</a></li><li><a href="#sdm-lifecycle">Lifecycle</a></li><li><a href="#sdm-pipeline">Pipeline</a></li><li><a href="#sdm-meetings">Meetings</a></li><li><a href="#sdm-aufgaben">Tasks</a></li></ol></li><li><a href="#modul-teamlead">Team Lead module</a><ol><li><a href="#tl-cockpit">Team cockpit</a></li><li><a href="#tl-protokolle">Minutes</a></li></ol></li><li><a href="#modul-pm">Project Manager module</a><ol><li><a href="#pm-cockpit">PM cockpit</a></li><li><a href="#pm-methode">Assigning a method</a></li><li><a href="#pm-hermes">HERMES</a></li><li><a href="#pm-safe">SAFe</a></li><li><a href="#pm-risiken">Risks and decisions</a></li><li><a href="#pm-dokumente">PM documents</a></li></ol></li><li><a href="#einstellungen">Settings</a></li><li><a href="#plugins">Obsidian plugins</a></li><li><a href="#daten">Data and privacy</a></li><li><a href="#update">Updating and uninstalling</a><ol><li><a href="#aktualisieren">Updating</a></li><li><a href="#deinstallieren">Uninstalling</a></li></ol></li><li><a href="#umstieg">Upgrading from version 2</a></li><li><a href="#probleme">Troubleshooting</a><ol><li><a href="#p-browser">The browser does not open</a></li><li><a href="#p-vault">“Vault folder not found”</a></li><li><a href="#p-obsidian">Links do not open in Obsidian</a></li><li><a href="#p-fehlt">A note is missing in the agent</a></li><li><a href="#p-mac">macOS says “not opened” or “damaged”</a></li></ol></li>
+    </ol>
+  </aside>
+  <article class="article">
+    <h1>obsidian-Agent Wiki</h1>
+    <p class="lead">Everything about installing, setting up and using obsidian-Agent. This guide covers version 3.</p>
+    
+    <h2 id="ueberblick">Overview</h2>
+    
+<p>obsidian-Agent is a program that runs next to Obsidian on your computer. It reads the Markdown files of your vault, recognizes tasks, projects, customers, meetings and other note types, and shows them in a web interface at <code>http://127.0.0.1:5055</code>. New entries you create there are saved as normal Markdown notes in your vault.</p>
+<p>The program consists of a <b>core</b> that is always active and four <b>role modules</b> that you can combine freely:</p>
+<table>
+<tr><th>Part</th><th>Contents</th></tr>
+<tr><td><b>Core</b></td><td>Today, Tasks, Projects, Customers, Recurring meetings (Jour Fixe), Team, Search, built-in editor, daily sync at 04:00 and the daily overview <code>Today.md</code></td></tr>
+<tr><td><b>ICT technician</b></td><td>Wiki, lifecycle with expiry warnings, DevOps, idea box, ICT documentation, project template with SLA structure</td></tr>
+<tr><td><b>SDM / Sales</b></td><td>Customer file, IT asset lifecycle, pipeline, customer meetings, escalations, checkbox tasks</td></tr>
+<tr><td><b>Team Lead</b></td><td>Team cockpit with workload per person, minutes for meetings, decisions and changes</td></tr>
+<tr><td><b>Project Manager</b></td><td>PM cockpit, HERMES 2022, SAFe, risks using ROAM, decision log, PM documents</td></tr>
+</table>
+<p>The interface is available in German, English, French, Italian, Spanish and Romanian.</p>
+
+    
+    <h2 id="voraussetzungen">Requirements</h2>
+    
+<ul>
+<li><b>Windows</b> 10 or 11, 64-bit. Administrator rights are required for installation.</li>
+<li><b>macOS</b> 11 or later, on Apple Silicon (M1 to M4) or Intel.</li>
+<li>A current browser (Edge, Chrome, Firefox or Safari).</li>
+<li>A folder with your notes. Ideally it is opened as a vault in Obsidian, but that is not required.</li>
+</ul>
+<p>You do not need to install Python. It is included in the installer.</p>
+
+    
+    <h2 id="installation">Installation</h2>
+    
+<h3 id="installation-windows">Windows</h3>
+<ol>
+<li>Download <code>obsidian-Agent-Setup-&lt;version&gt;.exe</code> from the <a href="index.html#download">download section</a> and run it.</li>
+<li>Windows asks for administrator rights because the program is installed to <code>C:\Program Files\obsidian-Agent</code>.</li>
+<li>If “Windows protected your PC” appears, click <b>More info</b> and then <b>Run anyway</b>. The notice appears because the installer is not signed yet.</li>
+<li>Tick the role modules. Under options you can choose Start menu and desktop shortcuts and starting at sign-in.</li>
+<li>Choose your vault folder, or select “Set later in Settings”.</li>
+<li>When installation finishes, the agent opens in your browser. Confirm the setup there.</li>
+</ol>
+<p>If a version is already installed, it is updated. Settings and database are kept. The setup also detects an old version 2 installation and offers to remove it.</p>
+
+<h3 id="installation-mac">macOS</h3>
+<p>There are two DMG files. To find out which one you need, open the Apple menu and choose <b>About This Mac</b>:</p>
+<ul>
+<li>If it says <b>Chip Apple M1, M2, M3 or M4</b>: <code>obsidian-Agent-&lt;version&gt;-AppleSilicon.dmg</code></li>
+<li>If it says <b>Processor Intel</b>: <code>obsidian-Agent-&lt;version&gt;-Intel.dmg</code></li>
+</ul>
+<ol>
+<li>Open the DMG and drag <code>obsidian-Agent</code> onto the <b>Applications</b> folder.</li>
+<li>Double-click <code>obsidian-Agent</code> in <b>Applications</b>. macOS reports that “obsidian-Agent” was not opened because the app is not notarized by Apple. Click <b>Done</b>.</li>
+<li>Open <b>System Settings → Privacy &amp; Security</b>, scroll all the way down and click <b>Open Anyway</b> next to “obsidian-Agent was blocked”. Confirm with your password or Touch ID.</li>
+<li>Start the app again and choose <b>Open Anyway</b> in the next window. This is only needed the first time.</li>
+<li>Setup opens in your browser.</li>
+</ol>
+<p>Instead of steps 2 to 4 you can also run this command in Terminal:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/obsidian-Agent.app</code></pre>
+<p>From then on the app starts automatically in the background whenever you sign in. The same instructions are included in the DMG as <code>Zuerst lesen.txt</code>.</p>
+<div class="tip"><p>If your vault is in Documents, Desktop or iCloud Drive, macOS may block background access. Allow it under <b>System Settings → Privacy &amp; Security → Full Disk Access</b>.</p></div>
+
+    
+    <h2 id="einrichtung">Setup on first launch</h2>
+    
+<p>On first launch the agent shows the setup page. You choose:</p>
+<ul>
+<li><b>Language</b> for the interface and for new notes.</li>
+<li><b>Vault folder</b>, the folder of your Obsidian vault (it contains the <code>.obsidian</code> folder).</li>
+<li><b>Role modules</b>. On Windows, the modules you ticked in the installer are preselected.</li>
+</ul>
+<p>Without a module you get Today, Tasks, Projects, Customers, Recurring meetings, Team and Search. <b>Finish setup</b> creates the required folders and templates and reads the vault for the first time.</p>
+<figure><div class="shot"><img src="../assets/img/setup-en.webp" loading="lazy" width="1600" height="983" alt="Setup with language, vault folder and role modules"></div><figcaption>Setup with language, vault folder and role modules</figcaption></figure>
+
+    
+    <h2 id="vault">Vault structure</h2>
+    
+<p>All modules share one vault. Only the folders of the selected modules are created:</p>
+<pre><code>&lt;Vault&gt;/
+  00_Planner/          Today.md and archive of daily overviews
+  01_Projects/         all projects (structure depends on the project template)
+  02_Tasks/            tasks without a project
+  03_Team/             one note per person
+  04_Meetings/         recurring meeting series with sessions and action items
+  05_Minutes/          minutes, decisions, changes
+  06_Customers/        customers, with Contacts/ for their contacts
+  10_ICT/              only with the ICT technician module
+  20_Sales/            only with the SDM / Sales module
+  40_PM/               only with the Project Manager module
+  99_Templates/        templates, editable in Obsidian</code></pre>
+<p>Folder names are created in the language chosen during the first setup and are never renamed afterwards. You can enter your own folder names under <b>Settings</b>.</p>
+<p>The agent recognizes notes by the <code>typ</code> field in the frontmatter, for example <code>typ: task</code>, <code>typ: projekt</code> or <code>typ: kunde</code>. You can therefore also create or move notes in Obsidian. They show up in the agent after the next sync.</p>
+
+    
+    <h2 id="kern">Core features</h2>
+    
+<h3 id="heute">Today</h3>
+<p>The start page lists the tasks due today, everything overdue and what is coming up in the next few days. It also shows the number of projects, open action items and notices from the active modules, such as expiring assets or overdue milestones. Tick tasks off right there or postpone them with <b>+1 day</b>.</p>
+<p>With every sync the agent writes the same overview to <code>00_Planner/Today.md</code> in your vault. That way you see it in Obsidian too, and on your phone if your vault is synced.</p>
+<figure><div class="shot"><img src="../assets/img/heute-en.webp" loading="lazy" width="1600" height="983" alt="Today overview"></div><figcaption>Today overview</figcaption></figure>
+
+<h3 id="tasks">Tasks</h3>
+<p>A task is a file <code>Task_*.md</code> or a note with <code>typ: task</code>, anywhere in the vault. The frontmatter fields are:</p>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>start</code>, <code>ende</code></td><td>time frame, the end is the due date</td></tr>
+<tr><td><code>status</code></td><td><code>offen</code> (open), <code>in_arbeit</code> (in progress), <code>wartend</code> (waiting) or <code>erledigt</code> (done)</td></tr>
+<tr><td><code>prioritaet</code></td><td><code>hoch</code>, <code>mittel</code> or <code>niedrig</code> (high, medium, low)</td></tr>
+<tr><td><code>projekt</code></td><td>name of the project</td></tr>
+<tr><td><code>verantwortlich</code></td><td>owner: name or initials, several separated by commas</td></tr>
+</table>
+<p>Field names and values are the same in every language. A checklist inside the task drives the progress bar. Tasks without a project go to <code>02_Tasks/</code>, tasks with a project go to the project folder.</p>
+
+<h3 id="projekte">Projects</h3>
+<p>Create a new project with name, customer, lead, deadline and a <b>project template</b>. The template defines the folder structure. You can choose the standard template and, depending on the active modules, the ICT structure with SLA as well as classic HERMES, agile HERMES, SAFe and agile HERMES + SAFe. The project overview shows progress, open tasks and the deadline.</p>
+<p><b>Complete projects</b> adds missing folders to existing projects. Existing files are not changed.</p>
+
+<h3 id="kunden">Customers</h3>
+<p>Customers are available to all modules. When you create one, you can add any number of contacts with e-mail and phone. Each becomes a separate contact note, and the first one is the main contact. You can also store links to the <b>ticket system</b>, <b>internal SharePoint</b> and <b>external SharePoint</b>.</p>
+<p>Under <b>Settings → Customers</b> you choose the SLA scheme: Bronze, Silver, Gold, Platinum, the levels A to D customer, or your own levels. NON-SLA customer and Trust customer are always available in addition. There you can also enter default links that apply to all customers without their own link.</p>
+<figure><div class="shot"><img src="../assets/img/kunden-en.webp" loading="lazy" width="1600" height="983" alt="Customer overview with SLA level, status and key figures"></div><figcaption>Customer overview with SLA level, status and key figures</figcaption></figure>
+
+<h3 id="jourfixe">Recurring meetings (Jour Fixe)</h3>
+<p>A series stands for a recurring meeting with an interval, for example weekly. Action items are normal tasks with the field <code>jourfixe</code>, so they also appear under Today, Tasks and Team. A new meeting note automatically contains all open action items of the series and is stored under <code>04_Meetings/&lt;series&gt;/</code>.</p>
+
+<h3 id="team">Team</h3>
+<p>Each person has a note with name, initials and role. A task belongs to a person when their name or initials appear in the <code>verantwortlich</code> field. The team page shows the open and overdue tasks of each person.</p>
+
+<h3 id="suche">Search</h3>
+<p>Search finds terms in the titles and text of all notes and shows the results with type and path.</p>
+
+<h3 id="editor">Opening and editing notes</h3>
+<p>Clicking an entry opens the note in Obsidian, as long as the folder is registered there as a vault. Otherwise the built-in editor opens in the browser. If the file was changed in Obsidian in the meantime, the editor does not save and asks you to reload, so nothing gets lost.</p>
+
+<h3 id="sync">Sync</h3>
+<p>The agent re-reads the vault every day at 04:00. Missed runs are caught up as soon as the computer is running again. <b>Refresh now</b> in the sidebar starts a sync immediately. The index is stored in an SQLite database (<code>planer.db</code>) in your user profile.</p>
+
+    
+    <h2 id="modul-ict">ICT technician module</h2>
+    
+<p>This module stores its notes under <code>10_ICT/</code>.</p>
+<h3 id="ict-wiki">Wiki</h3>
+<p>Wiki articles with categories and tags. Each category is a folder under <code>10_ICT/Wiki/</code>, and a slash creates a subcategory, such as <code>Network/Firewall</code>. Folders you create in Obsidian appear automatically. The agent maintains the table of contents <code>_Index.md</code> itself.</p>
+<h3 id="ict-lifecycle">Lifecycle</h3>
+<p>One entry per device, software, license, certificate, contract or service, with vendor, product, version, location, customer, criticality and the dates for commissioning, end of support, end of life, contract end, notice period and extended support (ESU). A traffic light shows what has expired (red), is within the warning period (orange) or within twice the warning period (yellow). The warning period is 90 days by default and can be changed. Entries are compatible with the SDM / Sales module.</p>
+<figure><div class="shot"><img src="../assets/img/lifecycle-en.webp" loading="lazy" width="1600" height="983" alt="Lifecycle with traffic lights"></div><figcaption>Lifecycle with traffic lights</figcaption></figure>
+<h3 id="ict-devops">DevOps</h3>
+<p>Entries for pipelines, deployments, environments, scripts, repositories, monitoring and infrastructure, each with an environment (Dev, Test, Staging, Prod) and a status. The template includes sections for commands, variables, dependencies and history.</p>
+<h3 id="ict-ideen">Idea box</h3>
+<p>Ideas with submitter, benefit and effort, shown as a board with the columns new, under review, accepted, implemented and rejected. One click turns an idea into a task.</p>
+<h3 id="ict-doku">Documentation</h3>
+<p>Structured notes from templates: runbook, incident, contact, report and checklist. If a note belongs to a project, it is stored in the matching folder of the ICT project structure (contracts &amp; SLA, contacts &amp; escalation, technical documentation, operations and maintenance, reporting and KPIs). To add your own template, place a Markdown file in the templates folder. The placeholders <code>{{title}}</code>, <code>{{date}}</code> and <code>{{projekt}}</code> are replaced.</p>
+
+    
+    <h2 id="modul-sdm">SDM / Sales module</h2>
+    
+<p>This module stores its notes under <code>20_Sales/</code> and uses the customers from the core.</p>
+<h3 id="sdm-kundenakte">Customer file</h3>
+<p>The customer page brings together the customer's assets, opportunities, meetings, escalations and tasks. Escalations are recorded with a priority such as P1.</p>
+<h3 id="sdm-lifecycle">Lifecycle</h3>
+<p>Customer IT assets with vendor dates (end of support, end of life) and contract dates. From these the agent derives the stage strategy, offer or implementation and shows where a replacement is due. One click turns an asset into an opportunity.</p>
+<h3 id="sdm-pipeline">Pipeline</h3>
+<p>Opportunities with volume, probability and planned closing date, shown in the columns qualification, offer, negotiation, won and lost. The open total and the weighted total are shown at the top. You set the currency yourself.</p>
+<figure><div class="shot"><img src="../assets/img/pipeline-en.webp" loading="lazy" width="1600" height="983" alt="Pipeline with stages"></div><figcaption>Pipeline with stages</figcaption></figure>
+<h3 id="sdm-meetings">Meetings</h3>
+<p>Customer meetings such as a quarterly business review (QBR) or a workshop. The minutes automatically include the lifecycle topics of the next 12 months and the customer's open tasks.</p>
+<h3 id="sdm-aufgaben">Tasks</h3>
+<p>Checkbox tasks in the format of the Obsidian Tasks plugin, for example <code>- [ ] Send offer 📅 2026-12-04</code>. Ticking one off in the agent sets <code>[x]</code> and the completion date in the note.</p>
+
+    
+    <h2 id="modul-teamlead">Team Lead module</h2>
+    
+<h3 id="tl-cockpit">Team cockpit</h3>
+<p>The cockpit lists the open and overdue tasks of each person, sorted by urgency, next to the latest decisions and changes. People with overdue tasks also appear on the Today page.</p>
+<figure><div class="shot"><img src="../assets/img/teamcockpit-en.webp" loading="lazy" width="1600" height="983" alt="Team cockpit"></div><figcaption>Team cockpit</figcaption></figure>
+<h3 id="tl-protokolle">Minutes</h3>
+<p>Meeting minutes, decisions and change requests from templates. If you choose a project, the note is stored in the matching project folder, otherwise under <code>05_Minutes/</code>. Create action items as tasks as well, so they appear under Today and Team. The templates are in <code>99_Templates/</code> and can be adjusted in Obsidian.</p>
+
+    
+    <h2 id="modul-pm">Project Manager module</h2>
+    
+<p>Project-specific notes are stored in the project folder, cross-project notes under <code>40_PM/</code>.</p>
+<h3 id="pm-cockpit">PM cockpit</h3>
+<p>All projects with method, phase, next milestone, risks and decisions. The status light turns red for an overdue milestone or a high risk, and orange for open risks or blockers.</p>
+<h3 id="pm-methode">Assigning a method</h3>
+<p>New projects get their method from the project template: classic HERMES, agile HERMES, SAFe or agile HERMES + SAFe. You can assign a method to existing projects later under <b>Method</b>. Only missing milestones are added, nothing is overwritten.</p>
+<h3 id="pm-hermes">HERMES</h3>
+<p>Classic HERMES has the phases initiation, concept, implementation, deployment and closure. Agile HERMES has initiation, implementation with releases, and closure. Each phase has milestones with checkpoints according to HERMES 2022. You enter planned and actual dates and approve milestones. The current phase is derived from the first open core milestone. You can add your own milestones such as release approvals or start of operations.</p>
+<figure><div class="shot"><img src="../assets/img/hermes-en.webp" loading="lazy" width="1600" height="983" alt="HERMES phases with milestones"></div><figcaption>HERMES phases with milestones</figcaption></figure>
+<h3 id="pm-safe">SAFe</h3>
+<p>A planning interval (PI) gets an iteration plan, an ART planning board as an Obsidian canvas and a folder for the PI objectives. Objectives record the team and the planned business value. After the evaluation the agent calculates predictability (target range 80 to 100 %). At the end of the PI you create Inspect &amp; Adapt with one click, as well as retrospectives and ART syncs.</p>
+<h3 id="pm-risiken">Risks and decisions</h3>
+<p>Risks have probability, impact and a ROAM status (Resolved, Owned, Accepted, Mitigated). You can create a task for a mitigation directly, which sets the risk to Owned. The decision log collects decision notes, decisions from minutes and tagged lines.</p>
+<div class="tip"><p>Write a line with <code>#entscheid</code> (decision), <code>#risiko</code> (risk) or <code>#blocker</code> in any note, for example <code>- #risiko Supplier reports a delay</code>. After the next sync it appears in the cockpit, the decision log or under risks.</p></div>
+<h3 id="pm-dokumente">PM documents</h3>
+<p>Project management plan, status report, change request and other documents from templates. They are pre-filled with the current phase, milestones, open risks and the decisions of the last 30 days.</p>
+
+    
+    <h2 id="einstellungen">Settings</h2>
+    
+<ul>
+<li><b>Language</b>: applies to the interface and to new notes. Existing folders and notes are not renamed.</li>
+<li><b>Vault folder</b> and custom folder names.</li>
+<li><b>Role modules</b>: turn them on or off. Turning a module off only hides it, the notes remain.</li>
+<li><b>Customers</b>: SLA scheme and default links.</li>
+<li><b>Sync</b>: time of the daily run and the log of recent runs.</li>
+</ul>
+
+    
+    <h2 id="plugins">Obsidian plugins</h2>
+    
+<p>Plugins are not required. The agent works without them.</p>
+<ul>
+<li><b>Dataview</b> (optional) shows the tables in the project overviews directly in Obsidian.</li>
+<li><b>Tasks</b> (optional) matches the checkbox tasks of the SDM / Sales module.</li>
+</ul>
+
+    
+    <h2 id="daten">Data and privacy</h2>
+    
+<p>The agent runs locally on <code>127.0.0.1</code> only and cannot be reached from other devices on the network. It needs no account and sends no data to the internet.</p>
+<table>
+<tr><th>System</th><th>Settings and index</th></tr>
+<tr><td>Windows</td><td><code>%LOCALAPPDATA%\obsidian-Agent</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/obsidian-Agent</code></td></tr>
+</table>
+<p>This is where <code>config.json</code> (settings) and <code>planer.db</code> (index) are stored. Your notes stay in the vault. The index can be rebuilt from the vault at any time.</p>
+
+    
+    <h2 id="update">Updating and uninstalling</h2>
+    
+<h3 id="aktualisieren">Updating</h3>
+<p>Download the new version and install it over the existing one. On Windows, settings and database are kept. On macOS, replace the app in the Applications folder.</p>
+<h3 id="deinstallieren">Uninstalling</h3>
+<ul>
+<li><b>Windows</b>: via <b>Settings → Apps</b>. Your vault is left untouched.</li>
+<li><b>macOS</b>: delete the app from Applications and remove <code>~/Library/LaunchAgents/ch.lugi-geek.obsidian-agent.plist</code>.</li>
+</ul>
+
+    
+    <h2 id="umstieg">Upgrading from version 2</h2>
+    
+<p>Up to version 2 there were five separate agents (base, ICT technician, SDM sales, team lead, project manager) that could not run together in one vault. Version 3 is a single program.</p>
+<ul>
+<li>The Windows setup detects an old installation and offers to remove it.</li>
+<li>Select your existing vault during setup. Existing tasks, projects, jour fixe and team notes are still recognized by the <code>typ</code> field.</li>
+<li>You can enter your previous folder names under Settings and keep using them.</li>
+<li>Customers from version 2 or 3.0 in the folder <code>20_Sales/Kunden</code> are still recognized. If customers already exist there, the agent creates new ones there as well.</li>
+</ul>
+
+    
+    <h2 id="probleme">Troubleshooting</h2>
+    
+<h3 id="p-browser">The browser does not open</h3>
+<p>Open <code>http://127.0.0.1:5055</code> manually. On Windows, start the agent from the Start menu shortcut, on macOS from the app in Applications.</p>
+<h3 id="p-vault">“Vault folder not found”</h3>
+<p>The configured folder no longer exists or cannot be reached, for example because a network drive is missing. Enter the correct path under Settings.</p>
+<h3 id="p-obsidian">Links do not open in Obsidian</h3>
+<p>The folder has not been opened as a vault in Obsidian yet. In Obsidian choose <b>Open folder as vault</b> and select your vault folder. Until then, links open the built-in editor.</p>
+<h3 id="p-fehlt">A note is missing in the agent</h3>
+<p>Check that the <code>typ</code> field in the frontmatter is correct and click <b>Refresh now</b>.</p>
+<h3 id="p-mac">macOS says “not opened” or “damaged”</h3>
+<p>The app is not notarized by Apple. Follow the steps under <a href="#installation-mac">Installation on macOS</a> or run the <code>xattr</code> command in Terminal.</p>
+
+    
+  </article>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p>obsidian-Agent is an independent project by Lugi-Geek and runs entirely on your own computer.<br>Obsidian is a trademark of Dynalist Inc. This project is not affiliated with Obsidian.</p>
+    <nav>
+      <a href="wiki.html">Wiki</a>
+      <a href="index.html#download">Download</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent">GitHub</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

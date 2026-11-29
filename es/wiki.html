@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es" data-root="../" data-page="wiki.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki de obsidian-Agent – instalación, funciones y módulos</title>
+<meta name="description" content="Guía de obsidian-Agent: instalación en Windows y macOS, configuración, estructura del vault, funciones del núcleo y los módulos Técnico TIC, SDM/Ventas, Jefe de equipo y Gestor de proyectos.">
+<meta property="og:title" content="Wiki de obsidian-Agent – instalación, funciones y módulos">
+<meta property="og:description" content="Guía de obsidian-Agent: instalación en Windows y macOS, configuración, estructura del vault, funciones del núcleo y los módulos Técnico TIC, SDM/Ventas, Jefe de equipo y Gestor de proyectos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/img/heute-en.webp">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="alternate" hreflang="de" href="../wiki.html">
+<link rel="alternate" hreflang="en" href="../en/wiki.html">
+<link rel="alternate" hreflang="fr" href="../fr/wiki.html">
+<link rel="alternate" hreflang="it" href="../it/wiki.html">
+<link rel="alternate" hreflang="es" href="../es/wiki.html">
+<link rel="alternate" hreflang="ro" href="../ro/wiki.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/img/icon.png" alt="" width="30" height="30">obsidian-Agent</a>
+    <button class="burger" type="button" aria-label="Menú" aria-expanded="false">☰</button>
+    <nav class="menu" aria-label="Menú">
+      <a href="index.html#funktionen">Funciones</a>
+      <a href="index.html#module">Módulos</a>
+      <a href="wiki.html" class="on">Wiki</a>
+      <a href="index.html#download">Descarga</a>
+      <label class="lang"><span class="visually-hidden" hidden>Idioma</span>
+        <select id="sprache" aria-label="Idioma">
+          <option value="de" >Deutsch</option><option value="en" >English</option><option value="fr" >Français</option><option value="it" >Italiano</option><option value="es" selected>Español</option><option value="ro" >Română</option>
+        </select>
+      </label>
+    </nav>
+  </div>
+</header>
+<main>
+
+
+<div class="wrap doc">
+  <aside class="toc">
+    <b>Contenido</b>
+    <ol>
+      <li><a href="#ueberblick">Resumen</a></li><li><a href="#voraussetzungen">Requisitos</a></li><li><a href="#installation">Instalación</a><ol><li><a href="#installation-windows">Windows</a></li><li><a href="#installation-mac">macOS</a></li></ol></li><li><a href="#einrichtung">Configuración en el primer inicio</a></li><li><a href="#vault">Estructura del vault</a></li><li><a href="#kern">Funciones del núcleo</a><ol><li><a href="#heute">Hoy</a></li><li><a href="#tasks">Tareas</a></li><li><a href="#projekte">Proyectos</a></li><li><a href="#kunden">Clientes</a></li><li><a href="#jourfixe">Reuniones periódicas (jour fixe)</a></li><li><a href="#team">Equipo</a></li><li><a href="#suche">Búsqueda</a></li><li><a href="#editor">Abrir y editar notas</a></li><li><a href="#sync">Sincronización</a></li></ol></li><li><a href="#modul-ict">Módulo Técnico TIC</a><ol><li><a href="#ict-wiki">Wiki</a></li><li><a href="#ict-lifecycle">Ciclo de vida</a></li><li><a href="#ict-devops">DevOps</a></li><li><a href="#ict-ideen">Buzón de ideas</a></li><li><a href="#ict-doku">Documentación</a></li></ol></li><li><a href="#modul-sdm">Módulo SDM / Ventas</a><ol><li><a href="#sdm-kundenakte">Ficha de cliente</a></li><li><a href="#sdm-lifecycle">Ciclo de vida</a></li><li><a href="#sdm-pipeline">Pipeline</a></li><li><a href="#sdm-meetings">Reuniones</a></li><li><a href="#sdm-aufgaben">Tareas</a></li></ol></li><li><a href="#modul-teamlead">Módulo Jefe de equipo</a><ol><li><a href="#tl-cockpit">Cockpit del equipo</a></li><li><a href="#tl-protokolle">Actas</a></li></ol></li><li><a href="#modul-pm">Módulo Gestor de proyectos</a><ol><li><a href="#pm-cockpit">Cockpit PM</a></li><li><a href="#pm-methode">Asignar un método</a></li><li><a href="#pm-hermes">HERMES</a></li><li><a href="#pm-safe">SAFe</a></li><li><a href="#pm-risiken">Riesgos y decisiones</a></li><li><a href="#pm-dokumente">Documentos de proyecto</a></li></ol></li><li><a href="#einstellungen">Ajustes</a></li><li><a href="#plugins">Plugins de Obsidian</a></li><li><a href="#daten">Datos y privacidad</a></li><li><a href="#update">Actualizar y desinstalar</a><ol><li><a href="#aktualisieren">Actualizar</a></li><li><a href="#deinstallieren">Desinstalar</a></li></ol></li><li><a href="#umstieg">Pasar desde la versión 2</a></li><li><a href="#probleme">Solución de problemas</a><ol><li><a href="#p-browser">El navegador no se abre</a></li><li><a href="#p-vault">«No se encuentra la carpeta del vault»</a></li><li><a href="#p-obsidian">Los enlaces no se abren en Obsidian</a></li><li><a href="#p-fehlt">Falta una nota en el agente</a></li><li><a href="#p-mac">macOS dice «no se ha abierto» o «dañado»</a></li></ol></li>
+    </ol>
+  </aside>
+  <article class="article">
+    <h1>Wiki de obsidian-Agent</h1>
+    <p class="lead">Todo sobre la instalación, la configuración y las funciones de obsidian-Agent. Esta guía corresponde a la versión 3.</p>
+    
+    <h2 id="ueberblick">Resumen</h2>
+    
+<p>obsidian-Agent es un programa que funciona junto a Obsidian en tu ordenador. Lee los archivos Markdown de tu vault, reconoce tareas, proyectos, clientes, reuniones y otros tipos de notas, y los muestra en una interfaz web en <code>http://127.0.0.1:5055</code>. Lo que creas allí se guarda como notas Markdown normales en el vault.</p>
+<p>El programa consta de un <b>núcleo</b>, siempre activo, y de cuatro <b>módulos de rol</b> que combinas libremente:</p>
+<table>
+<tr><th>Parte</th><th>Contenido</th></tr>
+<tr><td><b>Núcleo</b></td><td>Hoy, Tareas, Proyectos, Clientes, Reuniones periódicas (jour fixe), Equipo, Búsqueda, editor integrado, sincronización diaria a las 04:00 y vista diaria <code>Hoy.md</code></td></tr>
+<tr><td><b>Técnico TIC</b></td><td>Wiki, ciclo de vida con avisos de vencimiento, DevOps, buzón de ideas, documentación TIC, plantilla de proyecto con estructura de SLA</td></tr>
+<tr><td><b>SDM / Ventas</b></td><td>Ficha de cliente, ciclo de vida de los activos TI, pipeline, reuniones con clientes, escalados, tareas con casilla</td></tr>
+<tr><td><b>Jefe de equipo</b></td><td>Cockpit del equipo con carga por persona, actas de reuniones, decisiones y cambios</td></tr>
+<tr><td><b>Gestor de proyectos</b></td><td>Cockpit PM, HERMES 2022, SAFe, riesgos según ROAM, registro de decisiones, documentos de proyecto</td></tr>
+</table>
+<p>La interfaz está disponible en alemán, inglés, francés, italiano, español y rumano.</p>
+
+    
+    <h2 id="voraussetzungen">Requisitos</h2>
+    
+<ul>
+<li><b>Windows</b> 10 u 11, 64 bits. La instalación requiere permisos de administrador.</li>
+<li><b>macOS</b> 11 o posterior, en Apple Silicon (de M1 a M4) o Intel.</li>
+<li>Un navegador actual (Edge, Chrome, Firefox o Safari).</li>
+<li>Una carpeta con tus notas. Lo ideal es que esté abierta como vault en Obsidian, pero no es obligatorio.</li>
+</ul>
+<p>No necesitas instalar Python: viene incluido en el instalador.</p>
+
+    
+    <h2 id="installation">Instalación</h2>
+    
+<h3 id="installation-windows">Windows</h3>
+<ol>
+<li>Descarga <code>obsidian-Agent-Setup-&lt;versión&gt;.exe</code> desde la <a href="index.html#download">sección Descarga</a> y ejecútalo.</li>
+<li>Windows pide permisos de administrador, porque el programa se instala en <code>C:\Program Files\obsidian-Agent</code>.</li>
+<li>Si aparece «Windows protegió su PC», haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. El aviso aparece porque el instalador todavía no está firmado.</li>
+<li>Marca los módulos de rol. En las opciones eliges los accesos directos en el menú Inicio y en el escritorio, y el inicio al iniciar sesión.</li>
+<li>Elige la carpeta del vault o activa «Definir más tarde en los ajustes».</li>
+<li>Al terminar, el agente se abre en el navegador. Allí confirmas la configuración.</li>
+</ol>
+<p>Si ya hay una versión instalada, se actualiza. Los ajustes y la base de datos se conservan. El instalador también detecta una instalación antigua de la versión 2 y ofrece eliminarla.</p>
+
+<h3 id="installation-mac">macOS</h3>
+<p>Hay dos archivos DMG. Para saber cuál necesitas, abre el menú Apple y elige <b>Acerca de este Mac</b>:</p>
+<ul>
+<li>Si pone <b>Chip Apple M1, M2, M3 o M4</b>: <code>obsidian-Agent-&lt;versión&gt;-AppleSilicon.dmg</code></li>
+<li>Si pone <b>Procesador Intel</b>: <code>obsidian-Agent-&lt;versión&gt;-Intel.dmg</code></li>
+</ul>
+<ol>
+<li>Abre el DMG y arrastra <code>obsidian-Agent</code> a la carpeta <b>Applications</b>.</li>
+<li>Haz doble clic en <code>obsidian-Agent</code> en <b>Aplicaciones</b>. macOS indica que «obsidian-Agent» no se ha abierto, porque la app no está notarizada por Apple. Haz clic en <b>OK</b>.</li>
+<li>Abre <b>Ajustes del Sistema → Privacidad y seguridad</b>, desplázate hasta abajo y haz clic en <b>Abrir igualmente</b> junto a «Se ha bloqueado obsidian-Agent». Confirma con tu contraseña o Touch ID.</li>
+<li>Vuelve a abrir la app y elige <b>Abrir igualmente</b> en la siguiente ventana. Solo hace falta la primera vez.</li>
+<li>La configuración se abre en el navegador.</li>
+</ol>
+<p>En lugar de los pasos 2 a 4 también puedes ejecutar este comando en el Terminal:</p>
+<pre><code>xattr -dr com.apple.quarantine /Applications/obsidian-Agent.app</code></pre>
+<p>A partir de entonces la app se inicia automáticamente en segundo plano cada vez que inicias sesión. Las mismas instrucciones se incluyen en el DMG como <code>Zuerst lesen.txt</code>.</p>
+<div class="tip"><p>Si tu vault está en Documentos, en el Escritorio o en iCloud Drive, macOS puede bloquear el acceso en segundo plano. Permítelo en <b>Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco</b>.</p></div>
+
+    
+    <h2 id="einrichtung">Configuración en el primer inicio</h2>
+    
+<p>En el primer inicio el agente muestra la página de configuración. Eliges:</p>
+<ul>
+<li>el <b>idioma</b> de la interfaz y de las notas nuevas;</li>
+<li>la <b>carpeta del vault</b>, es decir, la carpeta de tu vault de Obsidian (contiene la carpeta <code>.obsidian</code>);</li>
+<li>los <b>módulos de rol</b>. En Windows aparecen preseleccionados los módulos que marcaste en el instalador.</li>
+</ul>
+<p>Sin módulos tienes Hoy, Tareas, Proyectos, Clientes, Reuniones periódicas, Equipo y Búsqueda. <b>Finalizar configuración</b> crea las carpetas y plantillas necesarias y lee el vault por primera vez.</p>
+<figure><div class="shot"><img src="../assets/img/setup-en.webp" loading="lazy" width="1600" height="983" alt="Configuración con idioma, carpeta del vault y módulos de rol"></div><figcaption>Configuración con idioma, carpeta del vault y módulos de rol</figcaption></figure>
+
+    
+    <h2 id="vault">Estructura del vault</h2>
+    
+<p>Todos los módulos trabajan en el mismo vault. Solo se crean las carpetas de los módulos elegidos:</p>
+<pre><code>&lt;Vault&gt;/
+  00_Agenda/           Hoy.md y archivo de vistas diarias
+  01_Proyectos/        todos los proyectos (estructura según la plantilla)
+  02_Tareas/           tareas sin proyecto
+  03_Equipo/           una nota por persona
+  04_Reuniones/        series de reuniones con sesiones y puntos abiertos
+  05_Actas/            actas, decisiones, cambios
+  06_Clientes/         clientes, con Contactos/ para las personas de contacto
+  10_TIC/              solo con el módulo Técnico TIC
+  20_Ventas/           solo con el módulo SDM / Ventas
+  40_PM/               solo con el módulo Gestor de proyectos
+  99_Plantillas/       plantillas, editables en Obsidian</code></pre>
+<p>Los nombres de las carpetas se crean en el idioma elegido en la primera configuración y después no se vuelven a renombrar. Puedes indicar nombres de carpeta propios en los <b>Ajustes</b>.</p>
+<p>El agente reconoce las notas por el campo <code>typ</code> del frontmatter, por ejemplo <code>typ: task</code>, <code>typ: projekt</code> o <code>typ: kunde</code>. Por eso también puedes crear o mover notas en Obsidian. Aparecen en el agente tras la siguiente sincronización.</p>
+
+    
+    <h2 id="kern">Funciones del núcleo</h2>
+    
+<h3 id="heute">Hoy</h3>
+<p>La página de inicio muestra las tareas que vencen hoy, todo lo atrasado y lo que llega en los próximos días. Además, el número de proyectos, los puntos abiertos y los avisos de los módulos activos, como activos que caducan o hitos atrasados. Marca las tareas directamente o aplázalas con <b>+1 día</b>.</p>
+<p>En cada sincronización el agente escribe la misma vista en <code>00_Agenda/Hoy.md</code>. Así la ves también en Obsidian, y en el móvil si tu vault se sincroniza.</p>
+<figure><div class="shot"><img src="../assets/img/heute-en.webp" loading="lazy" width="1600" height="983" alt="Vista Hoy"></div><figcaption>Vista Hoy</figcaption></figure>
+
+<h3 id="tasks">Tareas</h3>
+<p>Una tarea es un archivo <code>Task_*.md</code> o una nota con <code>typ: task</code>, en cualquier lugar del vault. Los campos de la cabecera son:</p>
+<table>
+<tr><th>Campo</th><th>Significado</th></tr>
+<tr><td><code>start</code>, <code>ende</code></td><td>periodo; el fin es la fecha de vencimiento</td></tr>
+<tr><td><code>status</code></td><td><code>offen</code> (abierta), <code>in_arbeit</code> (en curso), <code>wartend</code> (en espera) o <code>erledigt</code> (hecha)</td></tr>
+<tr><td><code>prioritaet</code></td><td><code>hoch</code>, <code>mittel</code> o <code>niedrig</code> (alta, media, baja)</td></tr>
+<tr><td><code>projekt</code></td><td>nombre del proyecto</td></tr>
+<tr><td><code>verantwortlich</code></td><td>responsable: nombre o iniciales, varias personas separadas por comas</td></tr>
+</table>
+<p>Los nombres y valores de los campos son iguales en todos los idiomas. Una lista de comprobación dentro de la tarea alimenta la barra de progreso. Sin proyecto, las tareas van a <code>02_Tareas/</code>; con proyecto, a la carpeta del proyecto.</p>
+
+<h3 id="projekte">Proyectos</h3>
+<p>Un proyecto nuevo se crea con nombre, cliente, responsable, fecha límite y una <b>plantilla de proyecto</b>. La plantilla define la estructura de carpetas. Puedes elegir la plantilla estándar y, según los módulos activos, la estructura TIC con SLA y también HERMES clásico, HERMES ágil, SAFe y HERMES ágil + SAFe. La vista del proyecto muestra el avance, las tareas abiertas y la fecha límite.</p>
+<p><b>Completar</b> añade a los proyectos existentes las carpetas que faltan. Los archivos existentes no se modifican.</p>
+
+<h3 id="kunden">Clientes</h3>
+<p>Los clientes están disponibles para todos los módulos. Al crearlos añades tantas personas de contacto como quieras, con correo y teléfono. Cada una se convierte en una nota de contacto propia; la primera es el contacto principal. También puedes guardar enlaces al <b>sistema de tickets</b>, al <b>SharePoint interno</b> y al <b>SharePoint externo</b>.</p>
+<p>En <b>Ajustes → Clientes</b> eliges el esquema de niveles de SLA: Bronce, Plata, Oro, Platino, los niveles de cliente A a D o niveles propios. Cliente NON-SLA y cliente Trust están siempre disponibles además. Allí también indicas enlaces por defecto que se aplican a todos los clientes sin enlace propio.</p>
+<figure><div class="shot"><img src="../assets/img/kunden-en.webp" loading="lazy" width="1600" height="983" alt="Vista de clientes con nivel de SLA, estado y cifras clave"></div><figcaption>Vista de clientes con nivel de SLA, estado y cifras clave</figcaption></figure>
+
+<h3 id="jourfixe">Reuniones periódicas (jour fixe)</h3>
+<p>Una serie representa una reunión recurrente con una frecuencia, por ejemplo semanal. Los puntos abiertos son tareas normales con el campo <code>jourfixe</code>, por lo que también aparecen en Hoy, Tareas y Equipo. Una nueva nota de sesión incluye automáticamente todos los puntos abiertos de la serie y se guarda en <code>04_Reuniones/&lt;serie&gt;/</code>.</p>
+
+<h3 id="team">Equipo</h3>
+<p>Cada persona tiene una nota con nombre, iniciales y rol. Una tarea pertenece a una persona cuando su nombre o sus iniciales figuran en el campo <code>verantwortlich</code>. La página Equipo muestra las tareas abiertas y atrasadas de cada persona.</p>
+
+<h3 id="suche">Búsqueda</h3>
+<p>La búsqueda encuentra términos en el título y el texto de todas las notas y muestra los resultados con tipo y ruta.</p>
+
+<h3 id="editor">Abrir y editar notas</h3>
+<p>Al hacer clic en una entrada, la nota se abre en Obsidian si la carpeta está registrada allí como vault. Si no, se abre el editor integrado en el navegador. Si el archivo se ha modificado entretanto en Obsidian, el editor no guarda y te pide que recargues. Así no se pierde nada.</p>
+
+<h3 id="sync">Sincronización</h3>
+<p>El agente vuelve a leer el vault cada día a las 04:00. Las ejecuciones perdidas se recuperan en cuanto el ordenador vuelve a estar encendido. <b>Actualizar ahora</b> en la barra lateral inicia la sincronización al momento. El índice se guarda en una base de datos SQLite (<code>planer.db</code>) en tu perfil de usuario.</p>
+
+    
+    <h2 id="modul-ict">Módulo Técnico TIC</h2>
+    
+<p>Este módulo guarda sus notas en <code>10_TIC/</code>.</p>
+<h3 id="ict-wiki">Wiki</h3>
+<p>Artículos de wiki con categorías y etiquetas. Cada categoría es una carpeta en <code>10_TIC/Wiki/</code>; una barra crea una subcategoría, por ejemplo <code>Red/Firewall</code>. Las carpetas que creas en Obsidian aparecen automáticamente. El agente mantiene él mismo el índice <code>_Index.md</code>.</p>
+<h3 id="ict-lifecycle">Ciclo de vida</h3>
+<p>Una ficha por dispositivo, software, licencia, certificado, contrato o servicio, con fabricante, producto, versión, ubicación, cliente, criticidad y las fechas de puesta en marcha, fin de soporte, fin de vida, fin de contrato, plazo de preaviso y soporte extendido (ESU). Un semáforo indica lo que ha caducado (rojo), lo que está dentro del plazo de aviso (naranja) o dentro del doble del plazo (amarillo). El plazo de aviso es de 90 días por defecto y se puede cambiar. Las fichas son compatibles con el módulo SDM / Ventas.</p>
+<figure><div class="shot"><img src="../assets/img/lifecycle-en.webp" loading="lazy" width="1600" height="983" alt="Ciclo de vida con semáforo"></div><figcaption>Ciclo de vida con semáforo</figcaption></figure>
+<h3 id="ict-devops">DevOps</h3>
+<p>Fichas para pipelines, despliegues, entornos, scripts, repositorios, monitorización e infraestructura, cada una con entorno (Dev, Test, Staging, Prod) y estado. La plantilla incluye secciones para comandos, variables, dependencias e historial.</p>
+<h3 id="ict-ideen">Buzón de ideas</h3>
+<p>Ideas con autor, beneficio y esfuerzo, mostradas como tablero con las columnas nueva, en revisión, aceptada, implementada y rechazada. Con un clic conviertes una idea en una tarea.</p>
+<h3 id="ict-doku">Documentación</h3>
+<p>Notas estructuradas a partir de plantillas: runbook, incidencia, contacto, informe y lista de comprobación. Si la nota pertenece a un proyecto, se guarda en la carpeta correspondiente de la estructura de proyecto TIC (contratos y SLA, contactos y escalado, documentación técnica, operación y mantenimiento, informes y KPI). Para una plantilla propia, coloca un archivo Markdown en la carpeta de plantillas. Los marcadores <code>{{title}}</code>, <code>{{date}}</code> y <code>{{projekt}}</code> se sustituyen.</p>
+
+    
+    <h2 id="modul-sdm">Módulo SDM / Ventas</h2>
+    
+<p>Este módulo guarda sus notas en <code>20_Ventas/</code> y usa los clientes del núcleo.</p>
+<h3 id="sdm-kundenakte">Ficha de cliente</h3>
+<p>La página del cliente reúne sus activos, oportunidades, reuniones, escalados y tareas. Los escalados se registran con una prioridad, por ejemplo P1.</p>
+<h3 id="sdm-lifecycle">Ciclo de vida</h3>
+<p>Los activos TI de los clientes con las fechas del fabricante (fin de soporte, fin de vida) y las fechas del contrato. A partir de ellas el agente calcula la fase estrategia, oferta o implementación y muestra dónde toca una sustitución. Con un clic un activo se convierte en una oportunidad.</p>
+<h3 id="sdm-pipeline">Pipeline</h3>
+<p>Oportunidades con volumen, probabilidad y fecha de cierre prevista, en las columnas cualificación, oferta, negociación, ganada y perdida. Arriba aparecen el total abierto y el total ponderado. La moneda la defines tú.</p>
+<figure><div class="shot"><img src="../assets/img/pipeline-en.webp" loading="lazy" width="1600" height="983" alt="Pipeline con fases"></div><figcaption>Pipeline con fases</figcaption></figure>
+<h3 id="sdm-meetings">Reuniones</h3>
+<p>Reuniones con clientes como una revisión trimestral (QBR) o un taller. El acta incluye automáticamente los temas de ciclo de vida de los próximos 12 meses y las tareas abiertas del cliente.</p>
+<h3 id="sdm-aufgaben">Tareas</h3>
+<p>Tareas con casilla en el formato del plugin Obsidian Tasks, por ejemplo <code>- [ ] Enviar oferta 📅 2026-12-04</code>. Al marcarla en el agente se escriben <code>[x]</code> y la fecha de finalización en la nota.</p>
+
+    
+    <h2 id="modul-teamlead">Módulo Jefe de equipo</h2>
+    
+<h3 id="tl-cockpit">Cockpit del equipo</h3>
+<p>El cockpit muestra las tareas abiertas y atrasadas de cada persona, ordenadas por urgencia, junto a las últimas decisiones y cambios. Las personas con tareas atrasadas aparecen también en Hoy.</p>
+<figure><div class="shot"><img src="../assets/img/teamcockpit-en.webp" loading="lazy" width="1600" height="983" alt="Cockpit del equipo"></div><figcaption>Cockpit del equipo</figcaption></figure>
+<h3 id="tl-protokolle">Actas</h3>
+<p>Actas de reuniones, decisiones y solicitudes de cambio a partir de plantillas. Si eliges un proyecto, la nota se guarda en la carpeta del proyecto; si no, en <code>05_Actas/</code>. Crea también las acciones como tareas para que aparezcan en Hoy y en Equipo. Las plantillas están en <code>99_Plantillas/</code> y se pueden adaptar en Obsidian.</p>
+
+    
+    <h2 id="modul-pm">Módulo Gestor de proyectos</h2>
+    
+<p>Las notas de un proyecto se guardan en su carpeta; las que abarcan varios proyectos, en <code>40_PM/</code>.</p>
+<h3 id="pm-cockpit">Cockpit PM</h3>
+<p>Todos los proyectos con método, fase, próximo hito, riesgos y decisiones. El semáforo se pone en rojo con un hito atrasado o un riesgo alto, y en naranja con riesgos abiertos o bloqueos.</p>
+<h3 id="pm-methode">Asignar un método</h3>
+<p>Los proyectos nuevos reciben el método a través de la plantilla de proyecto: HERMES clásico, HERMES ágil, SAFe o HERMES ágil + SAFe. A los proyectos existentes les asignas un método más tarde en <b>Método</b>. Solo se añaden los hitos que faltan, no se sobrescribe nada.</p>
+<h3 id="pm-hermes">HERMES</h3>
+<p>HERMES clásico tiene las fases inicialización, concepto, realización, implantación y cierre; HERMES ágil, las fases inicialización, implementación con releases y cierre. Cada fase tiene hitos con puntos de control según HERMES 2022. Introduces las fechas previstas y reales y apruebas los hitos. La fase actual se deriva del primer hito principal abierto. Puedes añadir hitos propios, como aprobaciones de release o la puesta en operación.</p>
+<figure><div class="shot"><img src="../assets/img/hermes-en.webp" loading="lazy" width="1600" height="983" alt="Fases de HERMES con hitos"></div><figcaption>Fases de HERMES con hitos</figcaption></figure>
+<h3 id="pm-safe">SAFe</h3>
+<p>Un Planning Interval (PI) recibe un plan de iteraciones, un ART Planning Board como canvas de Obsidian y una carpeta para los PI Objectives. Los objectives registran el equipo y el valor de negocio previsto. Tras la evaluación, el agente calcula la predictibilidad (rango objetivo del 80 al 100 %). Al final del PI creas Inspect &amp; Adapt con un clic, además de retrospectivas y ART Syncs.</p>
+<h3 id="pm-risiken">Riesgos y decisiones</h3>
+<p>Los riesgos tienen probabilidad, impacto y un estado ROAM (Resolved, Owned, Accepted, Mitigated). Puedes crear directamente una tarea para una medida; el riesgo pasa entonces a Owned. El registro de decisiones reúne las notas de decisión, las decisiones de las actas y las líneas marcadas.</p>
+<div class="tip"><p>Escribe en cualquier nota una línea con <code>#entscheid</code> (decisión), <code>#risiko</code> (riesgo) o <code>#blocker</code>, por ejemplo <code>- #risiko El proveedor anuncia un retraso</code>. Tras la siguiente sincronización aparece en el cockpit, en el registro de decisiones o en los riesgos.</p></div>
+<h3 id="pm-dokumente">Documentos de proyecto</h3>
+<p>Plan de gestión del proyecto, informe de estado, solicitud de cambio y otros documentos a partir de plantillas. Se prerrellenan con la fase actual, los hitos, los riesgos abiertos y las decisiones de los últimos 30 días.</p>
+
+    
+    <h2 id="einstellungen">Ajustes</h2>
+    
+<ul>
+<li><b>Idioma</b>: se aplica a la interfaz y a las notas nuevas. Las carpetas y notas existentes no se renombran.</li>
+<li><b>Carpeta del vault</b> y nombres de carpeta propios.</li>
+<li><b>Módulos de rol</b>: activarlos o desactivarlos. Desactivar un módulo solo lo oculta; las notas se mantienen.</li>
+<li><b>Clientes</b>: esquema de SLA y enlaces por defecto.</li>
+<li><b>Sincronización</b>: hora de la ejecución diaria y registro de las últimas ejecuciones.</li>
+</ul>
+
+    
+    <h2 id="plugins">Plugins de Obsidian</h2>
+    
+<p>Los plugins no son obligatorios. El agente funciona sin ellos.</p>
+<ul>
+<li><b>Dataview</b> (opcional) muestra las tablas de las vistas de proyecto directamente en Obsidian.</li>
+<li><b>Tasks</b> (opcional) encaja con las tareas con casilla del módulo SDM / Ventas.</li>
+</ul>
+
+    
+    <h2 id="daten">Datos y privacidad</h2>
+    
+<p>El agente funciona solo en local en <code>127.0.0.1</code> y no es accesible desde otros dispositivos de la red. No necesita cuenta y no envía datos a Internet.</p>
+<table>
+<tr><th>Sistema</th><th>Ajustes e índice</th></tr>
+<tr><td>Windows</td><td><code>%LOCALAPPDATA%\obsidian-Agent</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/obsidian-Agent</code></td></tr>
+</table>
+<p>Ahí están <code>config.json</code> (ajustes) y <code>planer.db</code> (índice). Tus notas se quedan en el vault. El índice se puede reconstruir en cualquier momento a partir del vault.</p>
+
+    
+    <h2 id="update">Actualizar y desinstalar</h2>
+    
+<h3 id="aktualisieren">Actualizar</h3>
+<p>Descarga la nueva versión e instálala sobre la existente. En Windows se conservan los ajustes y la base de datos. En macOS sustituye la app en la carpeta Aplicaciones.</p>
+<h3 id="deinstallieren">Desinstalar</h3>
+<ul>
+<li><b>Windows</b>: desde <b>Configuración → Aplicaciones</b>. El vault no se toca.</li>
+<li><b>macOS</b>: borra la app de Aplicaciones y elimina <code>~/Library/LaunchAgents/ch.lugi-geek.obsidian-agent.plist</code>.</li>
+</ul>
+
+    
+    <h2 id="umstieg">Pasar desde la versión 2</h2>
+    
+<p>Hasta la versión 2 había cinco agentes separados (base, técnico TIC, SDM ventas, jefe de equipo, gestor de proyectos) que no podían funcionar juntos en un mismo vault. La versión 3 es un único programa.</p>
+<ul>
+<li>El instalador de Windows detecta una instalación antigua y ofrece eliminarla.</li>
+<li>En la configuración elige tu vault actual. Las tareas, proyectos, jour fixe y notas de equipo existentes se siguen reconociendo por el campo <code>typ</code>.</li>
+<li>Puedes indicar tus nombres de carpeta anteriores en los ajustes y seguir usándolos.</li>
+<li>Los clientes de la versión 2 o 3.0 en la carpeta <code>20_Sales/Kunden</code> se siguen reconociendo. Si ya hay clientes ahí, el agente crea también allí los nuevos.</li>
+</ul>
+
+    
+    <h2 id="probleme">Solución de problemas</h2>
+    
+<h3 id="p-browser">El navegador no se abre</h3>
+<p>Abre <code>http://127.0.0.1:5055</code> manualmente. En Windows inicia el agente desde el acceso directo del menú Inicio; en macOS, desde la app en Aplicaciones.</p>
+<h3 id="p-vault">«No se encuentra la carpeta del vault»</h3>
+<p>La carpeta configurada ya no existe o no es accesible, por ejemplo porque falta una unidad de red. Indica la ruta correcta en los ajustes.</p>
+<h3 id="p-obsidian">Los enlaces no se abren en Obsidian</h3>
+<p>La carpeta todavía no se ha abierto como vault en Obsidian. En Obsidian elige <b>Abrir carpeta como vault</b> y selecciona tu carpeta. Mientras tanto, los enlaces abren el editor integrado.</p>
+<h3 id="p-fehlt">Falta una nota en el agente</h3>
+<p>Comprueba que el campo <code>typ</code> del frontmatter es correcto y haz clic en <b>Actualizar ahora</b>.</p>
+<h3 id="p-mac">macOS dice «no se ha abierto» o «dañado»</h3>
+<p>La app no está notarizada por Apple. Sigue los pasos de <a href="#installation-mac">Instalación en macOS</a> o ejecuta el comando <code>xattr</code> en el Terminal.</p>
+
+    
+  </article>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p>obsidian-Agent es un proyecto independiente de Lugi-Geek y funciona por completo en tu propio ordenador.<br>Obsidian es una marca de Dynalist Inc. Este proyecto no está vinculado a Obsidian.</p>
+    <nav>
+      <a href="wiki.html">Wiki</a>
+      <a href="index.html#download">Descarga</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent">GitHub</a>
+      <a href="https://github.com/Lugi-Geek/obsidian-web-agent/blob/main/LICENSE">Licencia (MIT)</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
