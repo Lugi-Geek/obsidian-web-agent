@@ -1,0 +1,3 @@
+b18c663940e2718b77e6569747e2f2ae57bda5b4c1a652eacc446c74a157cb10  obsidian-Agent-Setup-3.1.1.exe
+9662904376562ba907c6c4633ad8a4a0610eeb5632af3a99b6987c288d52fbed  obsidian-Agent-3.1.1-AppleSilicon.dmg
+c82efca0292791131a8bee5d094ccb390cb7bd803234ee5e3f7ba10ea7df2138  obsidian-Agent-3.1.1-Intel.dmg
