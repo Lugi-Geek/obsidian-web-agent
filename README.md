@@ -2,8 +2,8 @@
 
 Website, Anleitung und Installationsdateien für obsidian-Agent, einen lokalen Agenten für Obsidian mit Tagesübersicht, Tasks, Projekten, Kunden, Jour Fixe und Rollen-Modulen für ICT-Technik, SDM/Sales, Team-Lead und Projektmanagement.
 
-- Website: <https://lugi-geek.github.io/obsidian-web-agent/>
-- Anleitung (Wiki): <https://lugi-geek.github.io/obsidian-web-agent/wiki.html>
+- Website: <https://github.com/Lugi-Geek/obsidian-web-agent>
+- Anleitung (Wiki): <https://github.com/Lugi-Geek/obsidian-web-agent/wiki.html>
 
 ## Download (Version 3.1.1)
 
